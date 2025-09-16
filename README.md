@@ -1,70 +1,40 @@
+# IRIDM Disaster Management Assistant
 
----
-
-```markdown
-# Ì∫® IRIDM Disaster Management Assistant
-
-![Made with Flask](https://img.shields.io/badge/Made%20with-Flask-blue)
-![Frontend HTML/CSS/JS](https://img.shields.io/badge/Frontend-HTML%2FCSS%2FJS-orange)
-![LangChain](https://img.shields.io/badge/AI-LangChain-brightgreen)
-![Status](https://img.shields.io/badge/Status-Working%20Beta-success)
-![License](https://img.shields.io/badge/License-MIT-informational)
+[![Made with Flask](https://img.shields.io/badge/Made%20with-Flask-blue)](https://flask.palletsprojects.com/)  
+[![Frontend HTML/CSS/JS](https://img.shields.io/badge/Frontend-HTML%2FCSS%2FJS-orange)]  
+[![LangChain](https://img.shields.io/badge/AI-LangChain-brightgreen)]  
+[![Status](https://img.shields.io/badge/Status-Working%20Beta-success)]  
+[![License](https://img.shields.io/badge/License-MIT-informational)]  
 
 > A powerful real-time Disaster Management Planning Assistant developed for **IRIDM Bangalore**, powered by **Groq LLM**, **LangChain**, **FAISS**, and an elegant responsive UI.
 
 ---
 
-## Ìºê Live Preview
+## Live Preview
 
-Ì∫ß **Coming Soon!** Hosted link will be added once deployed.
-
----
-
-## Ì∑† Features
-
-| Ìºü AI-Powered Chat | Ì∑∫Ô∏è Interactive Maps | Ìø• Damage Tracker | ‚ö° Emergency Controls |
-|--------------------|---------------------|-------------------|-----------------------|
-| Vector search + Groq LLM chatbot for IRIDM policies | Leaflet-based real-time map with fire stations, hospitals, and police | Local record-keeping for structural, IT, casualty, and recovery data | Emergency contacts, hazard zones, drills, awareness launches |
+**Coming Soon!** A hosted link will be added once deployment is complete.
 
 ---
 
-## Ì≥ΩÔ∏è Sneak Peek
+## Features
 
-<p align="center">
-  <img src="https://media.giphy.com/media/v1.Y2lkPTc5MGI3NjExNjB2OHhxZWh1MXdzemw2eGR5NGY2bTlmNjBmdjByYXo0aTcxaGE3dCZlcD12MV9naWZzX3NlYXJjaCZjdD1n/MF0ZupagIFKbE4JHib/giphy.gif" width="600"/>
-</p>
-
----
-
-## Ì∑© Project Structure
-
-```
-
-Ì≥¶IRIDM\_DM\_Assistant
-‚î£ Ì≥Åstatic/
-‚îÉ ‚î£ Ì≥Åimages/
-‚îÉ ‚î£ Ì≥Åicons/
-‚î£ Ì≥Åtemplates/
-‚îÉ ‚îó Ì≥Ñindex.html
-‚î£ Ì≥Ñstyle.css
-‚î£ Ì≥Ñapp\_chatbot.py         # Ì¥Å Flask + LangChain backend
-‚î£ Ì≥Ñapp.js                 # Ì≤ª Frontend logic for damage logging, maps, modals
-‚î£ Ì≥Ñfaiss\_index.faiss
-‚î£ Ì≥Ñfaiss\_index.pkl
-‚îó Ì≥ÑREADME.md
-
-````
+| Feature | Description |
+|---|---|
+| AI-Powered Chat | Vector search + Groq LLM chatbot for IRIDM policies |
+| Interactive Maps | Leaflet-based real-time maps showing fire stations, hospitals, police |
+| Damage Tracker | Local record-keeping for structural, IT, casualty, recovery data |
+| Emergency Controls | Emergency contacts, hazard zones, drills, awareness launches |
 
 ---
 
-## Ì∫Ä Quick Start (Local Setup)
+## Quick Start (Local Setup)
 
-### Ì≥¶ Backend (Flask + LangChain + Groq)
+### Backend (Flask + LangChain + Groq)
 
-```bash
-# Create environment
+
+# Create virtual environment
 python -m venv venv
-source venv/bin/activate  # On Windows: venv\Scripts\activate
+source venv/bin/activate     # On Windows use: venv\Scripts\activate
 
 # Install dependencies
 pip install -r requirements.txt
@@ -74,101 +44,57 @@ echo "GROQ_API_KEY=your-key-here" > .env
 
 # Run server
 python app_chatbot.py
-````
 
 ---
 
-### Ì≤ª Frontend
+## Project Structure
 
-Just open `index.html` in a browser. It uses:
+IRIDM_DM_Assistant/
+‚îú static/
+‚îÇ  ‚îú images/
+‚îÇ  ‚îî icons/
+‚îú templates/
+‚îÇ  ‚îî index.html
+‚îú index.html
+‚îú style.css
+‚îú app_chatbot.py        # Flask + LangChain backend
+‚îú app.js                # Frontend logic for damage logging, maps, modals
+‚îú faiss_index.faiss
+‚îú faiss_index.pkl
+‚îî README.md
 
-* Bootstrap 5
-* Leaflet JS
-* Font Awesome
+## Frontend
 
-All images are loaded from `/static/images/`.
+Just open index.html in a browser. It uses:
+	‚Ä¢	Bootstrap 5
+	‚Ä¢	Leaflet.js
+	‚Ä¢	Font Awesome
 
----
+## Architecture
 
-## Ì∑† AI Architecture
+User Query 
+   ‚Üì Frontend JS 
+   ‚Üì /api/query (POST) 
+   ‚Üì Flask (app_chatbot.py) 
+   ‚Üì LangChain Agent
+     ‚Üô        ‚Üò
+  FAISS        Groq LLM (fallback)
+     ‚Üò        ‚Üô
+  Best Match Answer + Sources
+     ‚Üì
+  Response to User
 
-```mermaid
-graph TD
-A[User Query] --> B[Frontend JS]
-B --> C[/api/query POST]
-C --> D[Flask (app_chatbot.py)]
-D --> E[LangChain Agent]
-E --> F[FAISS + HuggingFace Embeddings]
-E --> G[Groq LLM (fallback)]
-F --> H[Best Match Answer + Sources]
-G --> H
-H --> I[Response to User]
-```
+  ## Use Cases
+  
+	‚Ä¢	Real-time fire / hazard zone awareness
+	‚Ä¢	Disaster Management training for campus / institutions
+	‚Ä¢	Structured recovery & casualty logging
+	‚Ä¢	Instant policy answers via AI agent
 
----
+‚∏ª
 
-## ÌæØ Core Technologies
-
-| Tech        | Purpose                        |
-| ----------- | ------------------------------ |
-| Flask       | API backend                    |
-| LangChain   | Chaining LLM + Retriever       |
-| Groq        | High-speed LLM inferencing     |
-| HuggingFace | Text embedding model           |
-| FAISS       | Vector similarity search       |
-| Leaflet.js  | Interactive geospatial mapping |
-| Bootstrap   | Responsive UI                  |
-
----
-
-## Ì¥ê .env Configuration
-
-Make sure to include:
-
-```env
-GROQ_API_KEY=your_api_key_here
-```
-
----
-
-## Ìª°Ô∏è Use Cases
-
-* Ì≥ç Real-time fire/hazard zone awareness
-* Ìø´ DM training for campus institutions
-* Ì∑ÇÔ∏è Structured recovery & casualty logging
-* Ì¥ñ Instant policy answers via AI agent
-
----
-
-## Ì≤° Future Improvements
-
-* Ìª∞Ô∏è Real-time sensor integration
-* Ì∑É Export data to Excel/PDF
-* Ì≥ä Admin dashboard with analytics
-* Ì∑≠ Indoor evacuation guidance
-
----
-
-## Ì¥ù Contributing
-
-Pull requests are welcome! Feel free to fork and make enhancements. For major changes, open an issue first.
-
----
-
-## Ì≥ú License
-
-MIT License. Use freely, cite appropriately Ìπè
-
----
-
-## Ì±§ Developed by
-
-**Shruti Verma**
-Ì≤º Intern at IRIDM, AI & Data Science Enthusiast
-Ì¥ó [LinkedIn](https://www.linkedin.com/in/shrutiverma/) | [GitHub](https://github.com/ShrutiVerma3008)
-
----
-
-> *"Turning emergency planning into smart, interactive experiences."*
-
-```
+## Future Improvements
+	‚Ä¢	Real-time sensor integration
+	‚Ä¢	Export data to Excel / PDF
+	‚Ä¢	Admin dashboard with analytics
+	‚Ä¢	Indoor evacuation guidance
